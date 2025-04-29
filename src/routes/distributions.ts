@@ -18,7 +18,7 @@ async function distributionsRoutes(fastify: FastifyInstance, options: FastifyPlu
         fastify.get('/api/distributions', async (request, reply) => {
             return distributions;
         });
-
+        
         
         fastify.post<{
             Body: {
