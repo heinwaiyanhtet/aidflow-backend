@@ -4,7 +4,7 @@ FROM node:latest
 # Set the working directory
 WORKDIR /app
 
-# Copy only package files first to leverage Docker layer caching
+# Copy package files first
 COPY package*.json ./
 
 # Install dependencies
@@ -13,8 +13,8 @@ RUN npm install
 # Copy the rest of the project files
 COPY . .
 
-# Ensure tsconfig is included if using TypeScript
-COPY tsconfig.json .
+# Generate Prisma client
+RUN npx prisma generate
 
-# Start the app using ts-node (ensure ts-node and typescript are in deps or devDeps)
+# Start the app using ts-node
 CMD ["npx", "ts-node", "index.ts"]
