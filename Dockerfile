@@ -16,5 +16,7 @@ COPY . .
 # Generate Prisma client
 RUN npx prisma generate
 
+EXPOSE 3000
+
 # Start the app using ts-node
 CMD ["npx", "ts-node", "index.ts"]
