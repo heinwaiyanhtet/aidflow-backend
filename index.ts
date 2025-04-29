@@ -11,6 +11,11 @@ await fastify.register(cors, {
 
 const prisma = new PrismaClient();
 
+fastify.get('/', async (request, reply) => {
+  return { message: 'API is running' };
+});
+
+
 fastify.get('/distributions', async (request, reply) => {
   const data = await prisma.distribution.findMany();
   reply.send(data);
