@@ -11,42 +11,44 @@ await fastify.register(cors, {
 
 const prisma = new PrismaClient();
 
-fastify.get('/', async (request, reply) => {
-  return { message: 'API is running' };
-});
-
-
-fastify.get('/distributions', async (request, reply) => {
-  const data = await prisma.distribution.findMany();
-  reply.send(data);
-});
-
-
-fastify.post('/distributions', async (request, reply) => {
-  const { date, township, aidType, quantity } = request.body as {
-    date: string;
-    township: string;
-    aidType: string;
-    quantity: number;
-  };
-
-  try {
-    const newRecord = await prisma.distribution.create({
-      data: {
-        date: new Date(date),
-        township,
-        aidType,
-        quantity,
-      },
+    fastify.get('/', async (request, reply) => {
+      return { message: 'API is running' };
     });
-    reply.send(newRecord);
-  } catch (error) {
-    fastify.log.error(error);
-    reply.status(500).send({ error: 'Failed to add distribution record' });
-  }
+
+
+    fastify.get('/api/distributions', async (request, reply) => {
+      const data = await prisma.distribution.findMany();
+      reply.send(data);
+    });
+
+
+    fastify.post('/api/distributions', async (request, reply) => {
+      const { date, township, aidType, quantity } = request.body as {
+        date: string;
+        township: string;
+        aidType: string;
+        quantity: number;
+      };
+
+      try {
+        const newRecord = await prisma.distribution.create({
+          data: {
+            date: new Date(date),
+            township,
+            aidType,
+            quantity,
+          },
+        });
+        reply.send(newRecord);
+      } catch (error) {
+        fastify.log.error(error);
+        reply.status(500).send({ error: 'Failed to add distribution record' });
+      }
+
+
 });
 
-// Start Server
+
 
 const start = async () => {
   try 
