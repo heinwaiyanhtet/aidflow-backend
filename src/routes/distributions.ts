@@ -42,6 +42,43 @@ async function distributionsRoutes(fastify: FastifyInstance, options: FastifyPlu
     }
   });
 
+
+
+  // file import excel
+
+    fastify.post<{
+        Body: {
+        records: Array<{
+            township: string;
+            aidType: string;
+            quantity: number;
+            date: string;
+        }>
+        }
+    }>('/api/distributions/import', async (request, reply) => {
+        const { records } = request.body;
+    
+        try {
+        const created = await prisma.distribution.createMany({
+            data: records.map(r => ({
+            township: r.township,
+            aidType: r.aidType,
+            quantity: r.quantity,
+            date: new Date(r.date)
+            })),
+            skipDuplicates: true // optional: skip if the same record already exists
+        });
+    
+        reply.code(201).send({ message: 'Data imported successfully', count: created.count });
+        } catch (error) {
+        fastify.log.error(error);
+        reply.status(500).send({ error: 'Failed to import data' });
+        }
+    });
+  
+
+
+
 }
 
 export default distributionsRoutes;
