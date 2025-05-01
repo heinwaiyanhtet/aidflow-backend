@@ -1,49 +1,46 @@
 import type { FastifyInstance, FastifyPluginOptions } from 'fastify';
+import { PrismaClient } from '@prisma/client';
 
-// Define a TypeScript interface for a distribution record
-interface Distribution {
-  id: number;
-  township: string;
-  aidType: string;
-  quantity: number;
-  date: string;
-}
-
-const distributions: Distribution[] = [
-  { id: 1, township: 'Yangon', aidType: 'Food', quantity: 100, date: '2025-04-28' }
-];
+const prisma = new PrismaClient();
 
 async function distributionsRoutes(fastify: FastifyInstance, options: FastifyPluginOptions): Promise<void> {
+  
+  fastify.get('/api/distributions', async (request, reply) => {
+    try {
+      const data = await prisma.distribution.findMany();
+      reply.send(data);
+    } catch (error) {
+      fastify.log.error(error);
+      reply.status(500).send({ error: 'Failed to fetch distributions' });
+    }
+  });
 
-        fastify.get('/api/distributions', async (request, reply) => {
-            return distributions;
-        });
-        
-        
-        fastify.post<{
-            Body: {
-                township: string;
-                aidType: string;
-                quantity: number;
-                date: string;
-            }
-        }>('/api/distributions', async (request, reply) => {
+  fastify.post<{
+    Body: {
+      township: string;
+      aidType: string;
+      quantity: number;
+      date: string;
+    }
+  }>('/api/distributions', async (request, reply) => {
+    const { township, aidType, quantity, date } = request.body;
 
-            const { township, aidType, quantity, date } = request.body;
+    try {
+      const newRecord = await prisma.distribution.create({
+        data: {
+          township,
+          aidType,
+          quantity,
+          date: new Date(date)
+        },
+      });
 
-            const createdRecord: Distribution = {
-                id: Date.now(),
-                township,
-                aidType,
-                quantity,
-                date
-            };
-
-            distributions.push(createdRecord);
-
-            reply.code(201).send(createdRecord);
-            
-        });
+      reply.code(201).send(newRecord);
+    } catch (error) {
+      fastify.log.error(error);
+      reply.status(500).send({ error: 'Failed to create distribution record' });
+    }
+  });
 
 }
 

@@ -17,6 +17,6 @@
     "verbatimModuleSyntax": true,
     "incremental": true,
   },
-  "include": ["src/**/*.ts", "index.ts"],
+  "include": ["src/**/*.ts", "src/index.ts"],
   "exclude": ["node_modules", "dist"]
 }
