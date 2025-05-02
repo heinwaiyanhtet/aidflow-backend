@@ -1,8 +1,5 @@
 # dsiasia-impact-tracker-dashboard
 
-
-# 📦 DSI Asia Impact Tracker Backend
-
 This is the backend service for the **DSI Asia Impact Tracker Dashboard**, built with **Fastify**, **Prisma**,  **TypeScript** , **Coolify Deployment** and **PostgresSQL**.
 
 ---
