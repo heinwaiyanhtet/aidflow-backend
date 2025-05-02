@@ -25,4 +25,10 @@ npm install
 
 ```
 
-## Tech
+## 🌐 Network Resilience
+
+- ✅ **Pagination** for lightweight responses on slow networks (`/api/distributions`).
+- 🔍 **Search & filtering** to reduce unnecessary data transfer.
+- 📦 **Batch import** endpoint minimizes repeated requests.
+- ⚠️ **Graceful error handling** ensures stability under unstable connections.
+- 🚀 Deployed via **Coolify** for optimized delivery and scalability.
