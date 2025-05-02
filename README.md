@@ -20,7 +20,7 @@ cd dsiasia-impact-tracker-dashboard
 
 npm install
 
-npm install
+npm run dev
 
 
 ```
