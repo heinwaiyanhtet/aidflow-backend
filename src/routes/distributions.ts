@@ -38,18 +38,30 @@ async function distributionsRoutes(fastify: FastifyInstance, options: FastifyPlu
             const where: any = {
 
               ...(search && {
-                township: {
-                  contains: search,
-                  mode: 'insensitive',
-                },
+                OR: [
+                  {
+                    township: {
+                      contains: search,
+                      mode: 'insensitive',
+                    },
+                  },
+                  {
+                    aidType: {
+                      contains: search,
+                      mode: 'insensitive',
+                    },
+                  },
+                ],
+                
               }),
-              
+            
               ...Object.entries(filters).reduce((acc: Record<string, any>, [key, value]) => {
                 if (['sortBy', 'order', 'page', 'limit', 'search'].includes(key)) return acc;
                 acc[key] = value;
                 return acc;
               }, {} as Record<string, any>),
             };
+            
       
             const [data, total] = await Promise.all([
               prisma.distribution.findMany({
