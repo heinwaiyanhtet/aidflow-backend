@@ -2,6 +2,8 @@
 
 This is the backend service for the **DSI Asia Impact Tracker Dashboard**, built with **Fastify**, **Prisma**,  **TypeScript** , **Coolify Deployment** and **PostgresSQL**.
 
+See [TESTING.md](TESTING.md) for isolated Playwright API tests and the frontend test-server launcher.
+
 ---
 
 ## 📚 API Documentation
